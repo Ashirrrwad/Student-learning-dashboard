@@ -1,112 +1,368 @@
 # Aether Academic: Next-Gen Student Learning Dashboard
 
-A premium, highly animated, and dark-mode-only student workspace designed for high-fidelity curriculum tracking. This application exhibits futuristic glassmorphism aesthetics inspired by Linear, Raycast, and Vercel, featuring hardware-accelerated animations, custom spring physics, zero layout shifts, and a database synchronization tier with Supabase.
+A modern, high-performance student learning dashboard built with Next.js App Router, Supabase, Tailwind CSS, and Framer Motion. The project focuses on server-rendered data, smooth animations, responsive design, and a premium user experience through a Bento Grid layout.
 
-Designed and developed as a submission for the **Frontend Intern Challenge**.
+## Live Demo
 
----
+Vercel Deployment: student-learning-dashboard-sandy.vercel.app
 
-## 🚀 Live Demo & Deployments
-- **Production Build (AI Studio Preview)**: [Launch Applet](https://ais-dev-knvuixktsr7qqshrp563fx-200440014330.asia-southeast1.run.app)
-- **Framework Portability**: The code is explicitly written following the **Next.js 15+ App Router** directory specification combined with a dual-mode isomorphic client layer that functions interchangeably on the Vite development server and production NextJS builds.
+## GitHub Repository
 
----
-
-## 🛠️ The Tech Stack (Strict Alignment)
-- **Framework**: Next.js 15+ (App Router structure replicated inside `src/app/`)
-- **Database Backend**: Supabase PostgreSQL (`@supabase/supabase-js`)
-- **Animations**: Framer Motion (leveraging strict GPU-accelerated transforms/opacity and custom spring presets)
-- **Styling**: Tailwind CSS v4 (incorporating display typography and dynamic variable themes)
-- **Icons**: Lucide React
-- **Language**: TypeScript (using strict interface definitions and explicit module type boundaries)
+Repository: https://github.com/Ashirrrwad/Student-learning-dashboard
 
 ---
 
-## 📂 Project Architecture
+## Overview
 
-```bash
+Aether Academic is a futuristic learning dashboard designed for students to track their courses, learning progress, daily streaks, and activity patterns in a visually engaging environment.
+
+The application follows modern frontend engineering practices including:
+
+* Server Components for data fetching
+* Supabase PostgreSQL integration
+* Responsive Bento Grid layout
+* Framer Motion powered animations
+* Skeleton loading states
+* Graceful error handling
+* TypeScript-based architecture
+
+---
+
+## Features
+
+### Dashboard Overview
+
+* Welcome Hero Section
+* Daily Learning Streak Indicator
+* Dynamic Course Cards
+* Activity Visualization Tile
+* Responsive Sidebar Navigation
+
+### Course Management
+
+* Course data fetched from Supabase
+* Dynamic icon rendering
+* Animated progress bars
+* Interactive hover states
+
+### User Experience
+
+* Dark mode design
+* Smooth staggered page load animations
+* Spring-based hover interactions
+* Responsive layouts across devices
+* Hardware-accelerated motion effects
+
+### Reliability
+
+* Server-side data fetching
+* Loading skeletons
+* Error boundaries
+* Database failure handling
+
+---
+
+## Tech Stack
+
+### Frontend
+
+* Next.js 15 (App Router)
+* React
+* TypeScript
+* Tailwind CSS
+
+### Animation
+
+* Framer Motion
+
+### Backend & Database
+
+* Supabase
+* PostgreSQL
+
+### Icons
+
+* Lucide React
+
+### Deployment
+
+* Vercel
+
+---
+
+## Project Architecture
+
+```text
 src/
-├── app/                      # Next.js 15+ App Router Specification
-│   ├── page.tsx              # Primary Server View & Layout Controls
-│   ├── loading.tsx           # Suspense skeleton viewport fallback
-│   └── error.tsx             # Failure state fallback with automated retry & test bypass
+│
+├── app/
+│   ├── page.tsx
+│   ├── loading.tsx
+│   ├── error.tsx
 │
 ├── components/
-│   ├── layout/
-│   │   ├── Sidebar.tsx       # Collapsible Desktop Nav built with layoutId active tabs
-│   │   └── MobileNav.tsx     # Clean Bottom Menu optimized for modern mobile breakpoints
-│   │
-│   └── dashboard/
-│       ├── HeroTile.tsx      # Welcome header & interactive learning streak counter
-│       ├── CourseCard.tsx    # Academic route progress tracker with custom dynamic Lucide icons
-│       ├── ActivityTile.tsx  # GitHub-style contribution heat matrix showing weekly metrics
-│       ├── ProgressBar.tsx   # Custom animated bar starting from 0% with soft backing glows
-│       ├── BentoGrid.tsx     # Staggered entrance bento container
-│       └── SkeletonCard.tsx  # High-quality structural skeletons
+│   ├── Sidebar
+│   ├── HeroTile
+│   ├── CourseCard
+│   ├── ActivityTile
+│   ├── BentoGrid
+│   └── SkeletonLoader
 │
 ├── lib/
-│   └── supabase.ts           # Safe lazy-initialized Supabase client
+│   └── supabase
 │
-└── types/
-    └── course.ts             # TypeScript interface definitions for courses entity payload
+├── types/
+│   └── course.ts
+│
+└── utils/
 ```
 
 ---
 
-## ⚡ Key Architectural Decisions & Engineering Excellence
+## Server Component Strategy
 
-### 1. Absolute Zero Layout Shifts (CLS Immunity)
-To comply with the strict animation performance constraints:
-- All transitions and hover states target **`transform`** and **`opacity`** exclusively. No dynamic resizing of width, height, top, or margins are triggered during renders.
-- Animated progress bars utilize hardware-accelerated **`scaleX`** coordinates rather than updating widths periodically. This prevents CPU-intensive browser reflows and ensures 120fps fluid transitions.
+The dashboard uses Next.js Server Components to fetch course data directly from Supabase before rendering.
 
-### 2. Isomorphic Dual-Mode State Model (The "Failure-Proof" Preview Pattern)
-To ensure the preview remains instantly presentable even if database environments have not been seeded by the reviewer:
-- **Automatic Fallback Integration**: If Supabase environment variables are missing, the app gracefully launches in a simulated **Sandbox Mode**, supplying high-fidelity default data so that layout animations, weekly calendars, and courses remain fully interactive.
-- **Robust Error Bounds**: Clicking **Force DB Failure** displays our customized, detailed `error.tsx` boundary layout. From there, reviewers can read full error telemetry, review the SQL generation script, or click **Simulate Sandbox** to resume visual validation immediately.
+Benefits:
 
-### 3. Server Components (RSC) and Hydration Safe Fetching
-- Database synchronization is performed server-side via Server Components logic represented in `src/app/page.tsx` structure.
-- Renders use custom skeleton outlines (`src/app/loading.tsx`) during lazy hydration states, eliminating sudden layout transitions when data enters the DOM.
+* Reduced client-side JavaScript
+* Faster initial page load
+* Improved SEO
+* Secure database communication
+* Better overall performance
+
+Course data is fetched on the server and passed down to client components responsible for animations and interactions.
 
 ---
 
-## 📝 Supabase Database Provisioning Schema
+## Database Schema
 
-Initialize your PostgreSQL instance inside Supabase with the following SQL query to activate real data flows:
+### courses
 
-```sql
--- Create the courses table matching the requested schema
-CREATE TABLE courses (
-  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-  title TEXT NOT NULL,
-  progress INTEGER DEFAULT 0,
-  icon_name TEXT NOT NULL,
-  created_at TIMESTAMPTZ DEFAULT now()
-);
+| Column     | Type      |
+| ---------- | --------- |
+| id         | uuid      |
+| title      | text      |
+| progress   | integer   |
+| icon_name  | text      |
+| created_at | timestamp |
 
--- Enable RLS and establish basic select metrics
-ALTER TABLE courses ENABLE ROW LEVEL SECURITY;
-CREATE POLICY "Allow public read access" ON courses FOR SELECT USING (true);
-CREATE POLICY "Allow public insert access" ON courses FOR INSERT WITH CHECK (true);
-CREATE POLICY "Allow public update access" ON courses FOR UPDATE USING (true);
-CREATE POLICY "Allow public delete access" ON courses FOR DELETE USING (true);
+Example Records:
 
--- Seed production syllabus tracks
-INSERT INTO courses (title, progress, icon_name) VALUES
-('Advanced React Patterns', 84, 'Sparkles'),
-('Next.js Mastery', 62, 'Layers'),
-('TypeScript Fundamentals', 95, 'Terminal'),
-('Framer Motion Essentials', 41, 'Zap');
+* Advanced React Patterns
+* System Design Fundamentals
+* AI Engineering
+* TypeScript Mastery
+
+---
+
+## Animation Strategy
+
+Framer Motion is used extensively throughout the application.
+
+### Implemented Animations
+
+#### Staggered Page Load
+
+Dashboard tiles appear sequentially using:
+
+* opacity transitions
+* translateY transforms
+* staggerChildren orchestration
+
+#### Hover Effects
+
+Cards feature:
+
+* subtle scale animations
+* spring physics
+* glow enhancements
+* smooth transitions
+
+#### Progress Bars
+
+Progress indicators animate from:
+
+```text
+0% → actual progress value
 ```
 
+on initial render.
+
+#### Navigation Interactions
+
+Sidebar navigation uses animated state transitions for improved user feedback.
+
 ---
 
-## 🔒 Environment Secrets Configuration
+## Responsive Design
 
-Create a `.env` file or assign the variables inside the AI Studio Secrets panel:
+### Desktop (>1024px)
+
+* Full Bento Grid Layout
+* Expanded Sidebar
+* Multi-column dashboard
+
+### Tablet (768px–1024px)
+
+* Compact Sidebar
+* Two-column grid layout
+
+### Mobile (<768px)
+
+* Stacked dashboard layout
+* Mobile-friendly navigation
+* Optimized touch interactions
+
+---
+
+## Loading States
+
+The application implements:
+
+* Route-level loading.tsx
+* Skeleton placeholders
+* Animated pulse effects
+* Non-blocking user experience
+
+---
+
+## Error Handling
+
+Graceful error handling is implemented through:
+
+* Next.js error boundaries
+* Database connection validation
+* User-friendly error messages
+* Retry functionality
+
+This prevents application crashes and improves reliability during network or database failures.
+
+---
+
+## Environment Variables
+
+Create a `.env.local` file:
 
 ```env
-VITE_SUPABASE_URL="https://your-project-id.supabase.co"
-VITE_SUPABASE_ANON_KEY="your-anon-public-api-key"
+NEXT_PUBLIC_SUPABASE_URL=your_supabase_project_url
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
 ```
+
+Do not commit `.env.local`.
+
+---
+
+## Installation
+
+Clone the repository:
+
+```bash
+git clone https://github.com/Ashirrrwad/Student-learning-dashboard.git
+```
+
+Navigate to the project:
+
+```bash
+cd Student-learning-dashboard
+```
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Start development server:
+
+```bash
+npm run dev
+```
+
+Build for production:
+
+```bash
+npm run build
+```
+
+Run production server:
+
+```bash
+npm start
+```
+
+---
+
+## Performance Considerations
+
+The project prioritizes:
+
+* Server-rendered data
+* Minimal layout shifts
+* Transform-based animations
+* Optimized rendering
+* Responsive performance
+* Smooth user interactions
+
+Animations rely primarily on:
+
+* transform
+* opacity
+
+to avoid costly browser repaints and layout recalculations.
+
+---
+
+## Challenges & Solutions
+
+### Challenge
+
+Fetching dynamic course data while maintaining performance.
+
+### Solution
+
+Implemented Server Components with Supabase integration to fetch data before rendering.
+
+### Challenge
+
+Creating smooth animations without causing layout shifts.
+
+### Solution
+
+Used Framer Motion with transform-based animations and spring physics.
+
+### Challenge
+
+Maintaining responsiveness across screen sizes.
+
+### Solution
+
+Implemented adaptive Bento Grid layouts with Tailwind CSS responsive utilities.
+
+---
+
+## Future Improvements
+
+* Authentication with Supabase Auth
+* Real-time learning activity updates
+* Course completion analytics
+* User profile management
+* Learning recommendations
+* Dark/Light theme toggle
+* Advanced data visualizations
+
+---
+
+## Author
+
+Ashirwad Borkar
+
+Computer Engineering Student | Frontend Developer | React Developer
+
+GitHub: https://github.com/Ashirrrwad
+
+---
+
+## License
+
+This project was developed as part of a Frontend Engineering Assignment and is intended for educational and evaluation purposes.
