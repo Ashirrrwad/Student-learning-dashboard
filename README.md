@@ -4,7 +4,7 @@ A modern, high-performance student learning dashboard built with Next.js App Rou
 
 ## Live Demo
 
-Vercel Deployment: student-learning-dashboard-sandy.vercel.app
+Vercel Deployment: [student-learning-dashboard-sandy.vercel.app](https://student-learning-dashboard-sandy.vercel.app/)
 
 ## GitHub Repository
 
